@@ -1,18 +1,4 @@
 {
-  "builtAt": "2026-12-02T17:11:17.754Z",
-  "items": [
-    {
-      "code": "TEST01",
-      "ok": true,
-      "playbackUrl": "https://caohua13.github.io/peiyin-g-media/assets/video/finals/TEST01.mp4",
-      "originalUrl": "https://github.com/caohua13/peiyin-inbox/releases/download/raw-TEST01/TEST01-original.mp4",
-      "originalMB": 0.1,
-      "playbackMB": 0.7,
-      "width": 1280,
-      "height": 720,
-      "durationSec": 4,
-      "srcWidth": 1280,
-      "srcHeight": 720
-    }
-  ]
+ "builtAt": null,
+ "items": []
 }
