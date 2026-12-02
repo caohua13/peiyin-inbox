@@ -1,4 +1,18 @@
 {
- "builtAt": null,
- "items": []
+  "builtAt": "2026-12-02T17:48:33.352Z",
+  "items": [
+    {
+      "code": "TEST04",
+      "ok": true,
+      "playbackUrl": "https://caohua13.github.io/peiyin-g-media/assets/video/finals/TEST04.mp4",
+      "originalUrl": "https://github.com/caohua13/peiyin-inbox/releases/download/raw-TEST04/TEST04-original.mp4",
+      "originalMB": 0.1,
+      "playbackMB": 0.7,
+      "width": 1280,
+      "height": 720,
+      "durationSec": 4,
+      "srcWidth": 1280,
+      "srcHeight": 720
+    }
+  ]
 }
