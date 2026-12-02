@@ -1,0 +1,59 @@
+name: 决赛作品拼接转码
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'inbox/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: finals-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: 检出收件箱
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 安装 ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: 拼接与转码
+        env:
+          PUSH_TOKEN: ${{ secrets.MEDIA_PUSH_TOKEN }}
+          REPO_OWNER: caohua13
+        run: node scripts/build.js
+
+      - name: 提交结果
+        if: always()
+        run: |
+          git config user.name "finals-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无变更"
+          else
+            git commit -m "build: 拼接转码 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
+
+      - name: 上传处理报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build-report.json
+          if-no-files-found: ignore
