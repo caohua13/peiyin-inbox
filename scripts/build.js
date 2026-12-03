@@ -165,7 +165,12 @@ async function archiveOriginal(code, file, fileName) {
     });
   }
   const existing = (release.assets || []).find(a => a.name === fileName);
-  if (existing) return existing.browser_download_url;
+  if (existing) {
+    // 重新提交（覆盖上一版）：先删同名旧归档，保证留下的永远是最新原始文件
+    await api('DELETE', INBOX_REPO, `/releases/assets/${existing.id}`);
+    console.log(`  · 重新提交：已移除旧归档 ${fileName}（asset ${existing.id}）`);
+    release = await api('GET', INBOX_REPO, `/releases/tags/${TAG}`) || release;
+  }
 
   const buf = fs.readFileSync(file);
   const uploadUrl = `https://uploads.github.com/repos/${OWNER}/${INBOX_REPO}/releases/${release.id}/assets?name=${encodeURIComponent(fileName)}`;
