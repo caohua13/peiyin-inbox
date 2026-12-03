@@ -1,18 +1,18 @@
 {
-  "builtAt": "2026-12-03T02:17:02.910Z",
+  "builtAt": "2026-12-03T05:13:35.769Z",
   "items": [
     {
       "code": "T01",
       "ok": true,
       "playbackUrl": "https://caohua13.github.io/peiyin-g-media/assets/video/finals/T01.mp4",
       "originalUrl": "https://github.com/caohua13/peiyin-inbox/releases/download/raw-T01/T01-original.mp4",
-      "originalMB": 297.5,
-      "playbackMB": 85.8,
-      "width": 1920,
-      "height": 1080,
-      "durationSec": 278,
-      "srcWidth": 1920,
-      "srcHeight": 1080
+      "originalMB": 25.8,
+      "playbackMB": 85.4,
+      "width": 1280,
+      "height": 720,
+      "durationSec": 110,
+      "srcWidth": 1280,
+      "srcHeight": 720
     }
   ]
 }
