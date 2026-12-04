@@ -22,7 +22,7 @@ const INBOX_REPO = 'peiyin-inbox';
 const SUB_REPO = 'peiyin-submissions';
 const TOKEN = process.env.PUSH_TOKEN || process.env.GITHUB_TOKEN || '';
 
-const TARGET_MB = 88;
+const TARGET_MB = 70;
 const MAX_HEIGHT = 1080;
 const MAX_HEIGHT_FALLBACK = 720;
 const AUDIO_KBPS = 192;
