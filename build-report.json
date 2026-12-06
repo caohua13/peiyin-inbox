@@ -1,17 +1,17 @@
 {
-  "builtAt": "2026-12-05T15:29:54.025Z",
+  "builtAt": "2026-12-06T00:26:18.137Z",
   "items": [
     {
-      "code": "F10",
+      "code": "F12",
       "ok": true,
-      "playbackUrl": "https://caohua13.github.io/peiyin-g-media-2/assets/video/finals/F10.mp4",
-      "originalUrl": "https://github.com/caohua13/peiyin-inbox/releases/download/raw-F10/F10-original.mp4",
-      "originalMB": 355,
-      "playbackMB": 68.3,
-      "width": 1920,
+      "playbackUrl": "https://caohua13.github.io/peiyin-g-media-3/assets/video/finals/F12.mp4",
+      "originalUrl": "https://github.com/caohua13/peiyin-inbox/releases/download/raw-F12/F12-original.mov",
+      "originalMB": 105.1,
+      "playbackMB": 67.6,
+      "width": 1440,
       "height": 1080,
-      "durationSec": 384,
-      "srcWidth": 1920,
+      "durationSec": 417,
+      "srcWidth": 1440,
       "srcHeight": 1080
     }
   ]
