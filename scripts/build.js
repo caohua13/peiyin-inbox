@@ -319,23 +319,43 @@ async function archiveOriginal(code, file, fileName) {
           }
         } catch (e) { console.log('! 队伍表读取失败: ' + e.message); }
 
+        /* 提交页在提交前会把整份表单存到 finals/pending/<编号>.json，
+           所以即使正式记录写丢，填写内容也还在——先从这里恢复。 */
+        async function readPending(code) {
+          try {
+            const f = await api('GET', SUB_REPO, '/contents/finals/pending/' + code + '.json?ref=main');
+            if (!f || !f.content) return null;
+            return JSON.parse(Buffer.from(f.content.replace(/\s/g, ''), 'base64').toString());
+          } catch (e) { return null; }
+        }
+
         let changed = 0;
         for (const r of ok) {
           let item = doc.items[r.code];
           if (!item) {
             const t = teamMap[r.code] || {};
-            item = doc.items[r.code] = {
-              finalCode: r.code,
-              team: t.team || r.code,
-              submitCount: 1,
-              submittedAt: report.builtAt || new Date().toISOString(),
-              work: { name: '', intro: '', createIdea: '', dubForm: '' },
-              members: [],
-              video: {},
-              repaired: true,
-              repairNote: '提交记录缺失，转码完成后自动补建（请队伍补交作品简介与创作思路）'
-            };
-            console.log('! ' + r.code + ' 提交记录缺失，已自动补建');
+            const pend = await readPending(r.code);
+            if (pend) {
+              item = doc.items[r.code] = Object.assign({}, pend, {
+                video: Object.assign({}, pend.video || {}, {}),
+                repaired: true,
+                repairNote: '正式提交记录写入失败，已用提交页保存的表单内容自动补建'
+              });
+              console.log('! ' + r.code + ' 提交记录缺失，已用兜底表单补建（作品名：' + ((pend.work && pend.work.name) || '—') + '）');
+            } else {
+              item = doc.items[r.code] = {
+                finalCode: r.code,
+                team: t.team || r.code,
+                submitCount: 1,
+                submittedAt: report.builtAt || new Date().toISOString(),
+                work: { name: '', intro: '', createIdea: '', dubForm: '' },
+                members: [],
+                video: {},
+                repaired: true,
+                repairNote: '提交记录缺失，转码完成后自动补建（请队伍补交作品简介与创作思路）'
+              };
+              console.log('! ' + r.code + ' 提交记录缺失且无兜底表单，已按队伍表补建空壳');
+            }
           }
           if (!item.video) item.video = {};
           item.video.status = 'ready';
