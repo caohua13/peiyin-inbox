@@ -306,10 +306,38 @@ async function archiveOriginal(code, file, fileName) {
       const cur = await api('GET', SUB_REPO, '/contents/data/final-submissions.json?ref=main');
       if (cur) {
         const doc = JSON.parse(Buffer.from(cur.content.replace(/\s/g, ''), 'base64').toString());
+        doc.items = doc.items || {};
+
+        /* 提交页可能在写记录时遇到冲突而丢记录（分片与转码却都成功了）。
+           这里做兜底：记录不存在就按队伍表补建一条，避免作品永远显示"未提交"。 */
+        let teamMap = {};
+        try {
+          const tm = await api('GET', SUB_REPO, '/contents/finals/data/teams.json?ref=main');
+          if (tm) {
+            const tj = JSON.parse(Buffer.from(tm.content.replace(/\s/g, ''), 'base64').toString());
+            for (const t of (tj.teams || tj)) if (t.finalCode) teamMap[String(t.finalCode).trim()] = t;
+          }
+        } catch (e) { console.log('! 队伍表读取失败: ' + e.message); }
+
         let changed = 0;
         for (const r of ok) {
-          const item = doc.items && doc.items[r.code];
-          if (!item || !item.video) continue;
+          let item = doc.items[r.code];
+          if (!item) {
+            const t = teamMap[r.code] || {};
+            item = doc.items[r.code] = {
+              finalCode: r.code,
+              team: t.team || r.code,
+              submitCount: 1,
+              submittedAt: report.builtAt || new Date().toISOString(),
+              work: { name: '', intro: '', createIdea: '', dubForm: '' },
+              members: [],
+              video: {},
+              repaired: true,
+              repairNote: '提交记录缺失，转码完成后自动补建（请队伍补交作品简介与创作思路）'
+            };
+            console.log('! ' + r.code + ' 提交记录缺失，已自动补建');
+          }
+          if (!item.video) item.video = {};
           item.video.status = 'ready';
           item.video.playbackUrl = r.playbackUrl;
           item.video.originalUrl = r.originalUrl || null;
